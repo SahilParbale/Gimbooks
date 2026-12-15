@@ -1,26 +1,38 @@
-import 'package:flutter/material.dart'; // Verified push
-import 'src/home_screen.dart';
+import 'package:flutter/material.dart';
+import 'src/screens/main_shell.dart';
+import 'src/state/app_state.dart';
+import 'src/theme/app_theme.dart';
 
 void main() {
   runApp(const GimBooksApp());
 }
 
-class GimBooksApp extends StatelessWidget {
+class GimBooksApp extends StatefulWidget {
   const GimBooksApp({super.key});
 
   @override
+  State<GimBooksApp> createState() => _GimBooksAppState();
+}
+
+class _GimBooksAppState extends State<GimBooksApp> {
+  final GimBooksState _appState = GimBooksState();
+
+  @override
+  void dispose() {
+    _appState.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'GimBooks Clone',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: const Color(0xFFFFD700), // Gold/Yellow
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFFD700)),
-        useMaterial3: true,
-        fontFamily: 'Roboto', // Default, but explicit is good
+    return GimBooksScope(
+      state: _appState,
+      child: MaterialApp(
+        title: 'GimBooks',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        home: const MainShell(),
       ),
-      home: const HomeScreen(),
     );
   }
 }
